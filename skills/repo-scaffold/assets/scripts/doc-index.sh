@@ -165,6 +165,9 @@ OUT="$tmp/out" awk '
                     if (!heading) {
                         printf "\n# %s\n\n", s > f
                         heading = listed = 1
+                    } else {
+                        # 항목 사이를 한 줄 띄운다. 붙어 있으면 이웃한 두 문서를 따로 고친 브랜치가 색인에서 충돌한다.
+                        print "" > f
                     }
                     link = prefix cbase[k]
                     gsub(/ /, "%20", link)

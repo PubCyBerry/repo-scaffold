@@ -47,6 +47,7 @@ description: 개발 도구 설치와 서비스의 로컬 실행 방법
 
 `scripts/doc-index.sh`가 `docs/` 아래 모든 디렉터리의 `index.md`와 `AGENTS.md`의 문서 색인을 만든다.
 둘 다 손으로 고치지 않는다. 손으로 고친 내용은 다음에 색인을 만들 때 사라진다.
+`index.md`의 항목 사이에는 빈 줄을 둔다. 항목이 붙어 있으면 이웃한 두 문서를 따로 고친 브랜치가 색인에서 충돌한다.
 
 - 문서를 추가하거나 옮기거나 제목을 바꾸면 `bash scripts/doc-index.sh`를 실행한다.
 - `bash scripts/doc-index.sh --check`는 front matter가 없거나 색인이 낡았으면 실패한다.
