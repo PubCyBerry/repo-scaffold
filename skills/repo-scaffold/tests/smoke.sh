@@ -102,6 +102,8 @@ check_docs "$gh" || fail "the regenerated index fails the check: $(cat "$WORK/ch
 grep -qxF '* [Deploy: staging](deploy.md) - How to deploy to staging. (draft)' "$gh/docs/index.md" \
     || fail "the root index.md does not list the new document"
 grep -qF '|.:{deploy.md,index.md}|' "$gh/AGENTS.md" || fail "the AGENTS.md index does not list the new document"
+awk 'prev ~ /^\* \[/ && /^\* \[/ { bad = 1 } { prev = $0 } END { exit bad }' "$gh/docs/standards/index.md" \
+    || fail "index entries are not separated by a blank line"
 ok "checks front matter and regenerates index.md and the AGENTS.md index"
 
 for f in docs/deploy.md docs/index.md AGENTS.md; do to_crlf "$gh/$f"; done
